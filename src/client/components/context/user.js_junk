@@ -1,0 +1,32 @@
+import React from "react";
+import { useApolloClient, gql } from "@apollo/client";
+
+// Example cache query shape (adjust to match your app)
+const ME_QUERY = gql`
+  query Me {
+    me {
+      username
+      avatar
+    }
+  }
+`;
+
+export const UserConsumer = ({ children }) => {
+  const client = useApolloClient();
+
+  let user = null;
+
+  try {
+    // Reads from cache only (no network request)
+    const data = client.readQuery({ query: ME_QUERY });
+    user = data?.me ?? null;
+  } catch (e) {
+    // readQuery throws if the query isn't in the cache yet
+    user = null;
+  }
+
+  return React.Children.map(children, (child) =>
+    React.cloneElement(child, { user })
+  );
+};
+

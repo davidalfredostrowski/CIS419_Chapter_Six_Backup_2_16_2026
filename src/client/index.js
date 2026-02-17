@@ -1,14 +1,37 @@
-//import React from 'react';
-//import ReactDOM from 'react-dom';
-//import { createRoot } from 'react-dom/client';
-//import App from './App';
-//ReactDOM.createRoot(<App/>, document.getElementById('root'));
-
 import React from 'react';
-import { createRoot } from 'react-dom/client'; // Note the '/client' import
+import ReactDOM from 'react-dom';
 import App from './App';
+import { ApolloProvider } from '@apollo/client/react';
 import client from './apollo';
 
-const container = document.getElementById('root');
-const root = createRoot(container); // Create a root
-root.render(<App />); // Render the app on the root;
+
+
+
+//ReactDOM.render(
+//    <ApolloProvider client={client}>
+//        <App/>
+//    </ApolloProvider>
+//, document.getElementById('root'));
+
+import { createRoot } from "react-dom/client";
+
+const container = document.getElementById("root");
+const root = createRoot(container);
+
+root.render(
+  <React.StrictMode>
+<ApolloProvider client={client}>
+
+	<App />
+ </ApolloProvider>
+
+	</React.StrictMode>
+);
+
+//import ReactDOM from "react-dom";
+//ReactDOM.render(<App />, document.getElementById("root"));
+
+
+
+
+

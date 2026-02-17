@@ -32,7 +32,7 @@ module.exports = {
     ,
     devServer: {
 
-            allowedHosts: [ 'ec2-34-210-107-51.us-west-2.compute.amazonaws.com'],
+            allowedHosts: [ 'ec2-54-202-239-22.us-west-2.compute.amazonaws.com'],
 
             port: 3000,
         open: true
